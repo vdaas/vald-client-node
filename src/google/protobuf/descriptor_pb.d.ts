@@ -1616,6 +1616,10 @@ export interface FeatureSet {
      * @generated from protobuf field: optional google.protobuf.FeatureSet.VisibilityFeature.DefaultSymbolVisibility default_symbol_visibility = 8
      */
     default_symbol_visibility?: FeatureSet_VisibilityFeature_DefaultSymbolVisibility;
+    /**
+     * @generated from protobuf field: optional google.protobuf.FeatureSet.ProtoLimitsFeature.EnforceProtoLimits enforce_proto_limits = 9
+     */
+    enforce_proto_limits?: FeatureSet_ProtoLimitsFeature_EnforceProtoLimits;
 }
 /**
  * @generated from protobuf message google.protobuf.FeatureSet.VisibilityFeature
@@ -1656,6 +1660,36 @@ export declare enum FeatureSet_VisibilityFeature_DefaultSymbolVisibility {
      * @generated from protobuf enum value: STRICT = 4;
      */
     STRICT = 4
+}
+/**
+ * @generated from protobuf message google.protobuf.FeatureSet.ProtoLimitsFeature
+ */
+export interface FeatureSet_ProtoLimitsFeature {
+}
+/**
+ * @generated from protobuf enum google.protobuf.FeatureSet.ProtoLimitsFeature.EnforceProtoLimits
+ */
+export declare enum FeatureSet_ProtoLimitsFeature_EnforceProtoLimits {
+    /**
+     * @generated from protobuf enum value: PROTO_LIMITS_UNKNOWN = 0;
+     */
+    PROTO_LIMITS_UNKNOWN = 0,
+    /**
+     * Default pre-EDITION_2026: there are no limit enforcement at the protoc
+     * level. Practical limits still exist, but they will tend to fail while
+     * compiling protoc-generated code, and these limits tend to be language
+     * or toolchain specific.
+     *
+     * @generated from protobuf enum value: LEGACY_NO_EXPLICIT_LIMITS = 1;
+     */
+    LEGACY_NO_EXPLICIT_LIMITS = 1,
+    /**
+     * A set of limits enforced by Edition 2026 by default. For a detailed
+     * list of all the limits please consult the Edition 2026 documentation.
+     *
+     * @generated from protobuf enum value: PROTO_LIMITS2026 = 2;
+     */
+    PROTO_LIMITS2026 = 2
 }
 /**
  * @generated from protobuf enum google.protobuf.FeatureSet.FieldPresence
@@ -1922,6 +1956,23 @@ export interface SourceCodeInfo_Location {
      *   [ 4, 3, 2, 7 ]
      * this path refers to the whole field declaration (from the beginning
      * of the label to the terminating semicolon).
+     *
+     * For options, the path refers to the interpreted option in the descriptor.
+     * E.g., for a custom option `(my_opt) = "foo"` on a message using extension
+     * number 10101, the path is:
+     *   [ 4, 3, 7, 10101 ]
+     * refers to:
+     *   file.message_type(3)     // 4, 3
+     *       .options()           // 7
+     *       .my_opt()            // 10101
+     *
+     * Sub-locations corresponding to the interpreted option's corresponding
+     * `UninterpretedOption` are also appended to the interpreted option, which
+     * deviates from the actual FileDescriptorProto path. E.g.:
+     *   [ 4, 3, 7, 10101, 2 ]
+     * refers to the option name `(my_opt)`, and:
+     *   [ 4, 3, 7, 10101, 7 ]
+     * refers to the "foo" string value of the option.
      *
      * @generated from protobuf field: repeated int32 path = 1 [packed = true]
      */
@@ -2465,6 +2516,16 @@ declare class FeatureSet_VisibilityFeature$Type extends MessageType<FeatureSet_V
  * @generated MessageType for protobuf message google.protobuf.FeatureSet.VisibilityFeature
  */
 export declare const FeatureSet_VisibilityFeature: FeatureSet_VisibilityFeature$Type;
+declare class FeatureSet_ProtoLimitsFeature$Type extends MessageType<FeatureSet_ProtoLimitsFeature> {
+    constructor();
+    create(value?: PartialMessage<FeatureSet_ProtoLimitsFeature>): FeatureSet_ProtoLimitsFeature;
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: FeatureSet_ProtoLimitsFeature): FeatureSet_ProtoLimitsFeature;
+    internalBinaryWrite(message: FeatureSet_ProtoLimitsFeature, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter;
+}
+/**
+ * @generated MessageType for protobuf message google.protobuf.FeatureSet.ProtoLimitsFeature
+ */
+export declare const FeatureSet_ProtoLimitsFeature: FeatureSet_ProtoLimitsFeature$Type;
 declare class FeatureSetDefaults$Type extends MessageType<FeatureSetDefaults> {
     constructor();
     create(value?: PartialMessage<FeatureSetDefaults>): FeatureSetDefaults;
