@@ -2,6 +2,11 @@ job:
   package-manager: npm_and_yarn
   allowed-updates:
     - update-type: all
+  ignore-conditions:
+    - dependency-name: "@jest/react-is-18"
+      version-requirement: ">= 0"
+    - dependency-name: "@jest/react-is-19"
+      version-requirement: ">= 0"
   dependency-groups:
     - name: npm-root
       rules:
