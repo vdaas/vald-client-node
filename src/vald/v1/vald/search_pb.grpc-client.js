@@ -4,7 +4,7 @@
 // tslint:disable
 // @ts-nocheck
 //
-// Copyright (C) 2019-2026 vdaas.org vald team <vald@vdaas.org>
+// Copyright (C) 2019-2027 vdaas.org vald team <vald@vdaas.org>
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // You may not use this file except in compliance with the License.
@@ -27,7 +27,7 @@ exports.SearchClient = void 0;
 // tslint:disable
 // @ts-nocheck
 //
-// Copyright (C) 2019-2026 vdaas.org vald team <vald@vdaas.org>
+// Copyright (C) 2019-2027 vdaas.org vald team <vald@vdaas.org>
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // You may not use this file except in compliance with the License.
